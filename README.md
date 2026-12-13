@@ -70,7 +70,7 @@ I work with **data science**, **machine learning** and **Business Intelligence**
         <img src="https://img.shields.io/badge/DB-PostgreSQL-fde2ee?style=flat-square&logo=postgresql&logoColor=5b4466"/>
         <img src="https://img.shields.io/badge/Payments-Moyasar-f6c9dc?style=flat-square&logoColor=5b4466"/>
       </p>
-      <p align="center"><a href="https://maksab.website"><b>🌐 Visit site</b></a> &nbsp;·&nbsp; <a href="https://github.com/shahadeissaalharbi/maksab"><b>🔗 View repository →</b></a></p>
+      <p align="center"><a href="https://maksab.website"><b>🌐 Visit site</b></a></p>
     </td>
   </tr>
 </table>
