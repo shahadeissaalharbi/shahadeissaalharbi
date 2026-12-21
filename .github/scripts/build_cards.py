@@ -40,12 +40,12 @@ def gql(query, variables=None):
 def fetch():
     d = gql(
         """query($u:String!){user(login:$u){
-          pullRequests{totalCount}
+          publicRepos:repositories(ownerAffiliations:OWNER,privacy:PUBLIC){totalCount}
           repositoriesContributedTo(contributionTypes:[COMMIT,PULL_REQUEST,ISSUE,REPOSITORY]){totalCount}
           repositories(ownerAffiliations:OWNER,first:100,isFork:false){nodes{
             stargazerCount
             languages(first:10,orderBy:{field:SIZE,direction:DESC}){edges{size node{name}}}}}
-          contributionsCollection{totalCommitContributions contributionYears
+          contributionsCollection{totalCommitContributions restrictedContributionsCount contributionYears
             contributionCalendar{totalContributions weeks{contributionDays{date contributionCount}}}}}}""",
         {"u": USER},
     )["user"]
@@ -71,7 +71,9 @@ def fetch():
     return {
         "stars": stars,
         "commits": d["contributionsCollection"]["totalCommitContributions"],
-        "prs": d["pullRequests"]["totalCount"],
+        "repos": d["publicRepos"]["totalCount"],
+        "private": d["contributionsCollection"]["restrictedContributionsCount"],
+        "year_total": d["contributionsCollection"]["contributionCalendar"]["totalContributions"],
         "contributed": d["repositoriesContributedTo"]["totalCount"],
         "langs": langs,
         "days": days,
@@ -107,11 +109,14 @@ def card(width, height, title, body):
 
 def stats_svg(s):
     rows = [
-        ("Total stars", s["stars"]),
+        ("Contributions (last year)", s["year_total"]),
         ("Commits (last year)", s["commits"]),
-        ("Pull requests", s["prs"]),
-        ("Contributed to", s["contributed"]),
+        ("Public repositories", s["repos"]),
     ]
+    if s.get("private"):
+        rows.append(("Private contributions", s["private"]))
+    else:
+        rows.append(("Contributed to", s["contributed"]))
     body = ""
     for i, (label, value) in enumerate(rows):
         y = 74 + i * 30
