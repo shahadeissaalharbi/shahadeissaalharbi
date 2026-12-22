@@ -94,7 +94,18 @@ I work with **data science**, **machine learning** and **Business Intelligence**
 
 <div align="center">
 
-<img src="https://skillicons.dev/icons?i=python,flask,postgres,js,react,vite,html,css,c,linux,git,docker,github,vercel&perline=7" alt="Skills" />
+<img src="https://skillicons.dev/icons?i=python,flask,django,postgres,mongodb,js,react,vite,html,css,c,bash,linux,git,docker,github,vercel&perline=9" alt="Skills" />
+
+<br/><br/>
+
+![OOP](https://img.shields.io/badge/OOP-f6c9dc?style=flat-square&labelColor=5b4466)
+![Data Structures & Algorithms](https://img.shields.io/badge/Data%20Structures%20%26%20Algorithms-efe6f7?style=flat-square)
+![REST APIs](https://img.shields.io/badge/REST%20APIs-fde2ee?style=flat-square)
+![RAG & LLMs](https://img.shields.io/badge/RAG%20%26%20LLMs-f6c9dc?style=flat-square)
+![Pandas](https://img.shields.io/badge/Pandas-efe6f7?style=flat-square&logo=pandas&logoColor=5b4466)
+![NumPy](https://img.shields.io/badge/NumPy-fde2ee?style=flat-square&logo=numpy&logoColor=5b4466)
+![pytest](https://img.shields.io/badge/pytest-f6c9dc?style=flat-square&logo=pytest&logoColor=5b4466)
+![Power BI](https://img.shields.io/badge/Power%20BI-efe6f7?style=flat-square&logo=powerbi&logoColor=5b4466)
 
 </div>
 
